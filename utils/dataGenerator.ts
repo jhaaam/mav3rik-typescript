@@ -6,14 +6,28 @@ export interface SignupData {
   email: string;
 }
 
-export function generateSignupData(): SignupData {
+export interface LeadData {
+  firstName: string;
+  lastName: string;
+  company: string;
+  email: string;
+}
+
+export const signupData: SignupData = {
+  firstName: 'Mav3rik',
+  lastName: 'Tester',
+  jobTitle: 'QA Engineer',
+  company: 'Mav3rik QA',
+  email: 'your-test-email@getnada.com',
+};
+
+export function generateLeadData(): LeadData {
   const timestamp = Date.now();
 
   return {
-    firstName: 'Mav3rik',
-    lastName: `Tester${timestamp}`,
-    jobTitle: 'QA Engineer',
+    firstName: `Lead${timestamp}`,
+    lastName: 'Tester',
     company: `Mav3rik${timestamp}`,
-    email: `mav3rik${timestamp}@getnada.com`
+    email: `lead${timestamp}@getnada.com`,
   };
 }
