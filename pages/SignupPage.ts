@@ -14,8 +14,12 @@ export class SignupPage {
   async acceptCookies() {
     const cookies = this.page.getByRole('button', {name: 'Accept All Cookies'});
 
-    if (await cookies.isVisible()) {await cookies.click();
-    }
+    try {
+    await cookies.waitFor({ state: 'visible', timeout: 5000 });
+    await cookies.click();
+  } catch {
+    console.log('Cookie banner not displayed.');
+  }
   }
 
   async fillRegistrationForm(data: SignupData) {
@@ -28,9 +32,12 @@ export class SignupPage {
   }
 
   async acceptTerms() {
-    await this.page.locator('.checkbox--faux').click();
-  }
+    const checkbox= this.page.locator('.checkbox--faux');
 
+    await checkbox.waitFor({state: 'visible',timeout: 10000,});
+    await checkbox.click();
+  }
+  
   async submit() {
     await this.page.getByRole('button', { name: 'Sign me up' }).click();
   }
