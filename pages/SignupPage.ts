@@ -1,6 +1,6 @@
 import { expect, Page } from '@playwright/test';
 import { env } from '../config/env';
-import { SignupData } from '../utils/dataGenerator';
+import { SignupData } from '../test-data/signupData';
 
 export class SignupPage {
   constructor(private readonly page: Page) {}
@@ -23,6 +23,7 @@ export class SignupPage {
     await this.page.getByRole('textbox', { name: 'Last name' }).fill(data.lastName);
     await this.page.getByRole('textbox', { name: 'Job title' }).fill(data.jobTitle);
     await this.page.getByRole('textbox', { name: 'Company' }).fill(data.company);
+    await this.page.getByLabel('Country/region').selectOption(data.country);
     await this.page.getByRole('textbox', { name: 'Work email' }).fill(data.email);
   }
 
