@@ -13,5 +13,5 @@ export const signupData: SignupData = {
   jobTitle: 'QA Engineer',
   company: 'Mav3rik QA',
   country: 'PH',
-  email: 'testqa123@getnada.com',
+  email: 'creator.milan27@gmail.com',
 };
