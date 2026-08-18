@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { SignupPage } from '../pages/SignupPage';
-import { signupData } from '../utils/dataGenerator';
+import { signupData } from '../test-data/signupData';
 
 test('Salesforce Developer signup page is accessible', async ({ page }) => {
     const signupPage = new SignupPage(page);
