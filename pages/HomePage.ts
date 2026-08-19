@@ -14,8 +14,12 @@ export class HomePage extends BasePage {
     this.salesAppOption = page.getByRole('option', {name: 'Sales',exact: true,});
   }
 
+    async open() {
+    await this.page.goto('/lightning/page/home');
+  }
+
   async expectHomeLoaded(): Promise<void> {
-    await expect(this.page).toHaveTitle(/Home \| Salesforce/i);
+    await expect(this.page).toHaveTitle("Home | Salesforce");
   }
 
   async openAppLauncher(): Promise<void> {
