@@ -23,7 +23,8 @@ export default defineConfig({
   outputDir: 'test-results',
 
   use: {
-    baseURL: 'https://login.salesforce.com',
+    baseURL: 'https://orgfarm-a84f258df6-dev-ed.develop.lightning.force.com',
+    storageState: 'playwright/.auth/storageState.json',
     headless: false,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -32,29 +33,21 @@ export default defineConfig({
     navigationTimeout: 30_000
   },
 
-  projects: [
-    {
-      name: 'setup',
-      testMatch: /.*auth\.setup\.ts/,
-      use: {
-        ...devices['Desktop Chrome']
-      }
-    },
-
+projects: [
     {
       name: 'chromium',
-      dependencies: ['setup'],
       use: {
-        ...devices['Desktop Chrome']
-      }
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/storageState.json',
+      },
     },
 
     {
       name: 'webkit',
-      dependencies: ['setup'],
       use: {
-        ...devices['Desktop Safari']
-      }
-    }
-  ]
+        ...devices['Desktop Safari'],
+        storageState: 'playwright/.auth/storageState.json',
+      },
+    },
+  ],
 });
