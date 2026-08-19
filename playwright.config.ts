@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: false,
+  fullyParallel: true,
   timeout: 60_000,
 
   expect: {
@@ -41,13 +41,13 @@ projects: [
         storageState: 'playwright/.auth/storageState.json',
       },
     },
-/**  {
+    {
       name: 'webkit',
       use: {
         ...devices['Desktop Safari'],
         storageState: 'playwright/.auth/storageState.json',
       },
-    },*/
+    },
   
   ],
 });
