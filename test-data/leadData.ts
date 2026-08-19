@@ -1,21 +1,22 @@
-export interface LeadData {
-  firstName: string;
-  lastName: string;
-  company: string;
-  email: string;
-  leadSource: string;
-  status: string;
-}
+import { LeadData } from '../pages/LeadPage';
+import {
+  generateUniqueValue,
+  generateEmail,
+  generatePhoneNumber,
+} from '../utils/dataGenerator';
 
 export function generateLeadData(): LeadData {
-  const timestamp = Date.now();
-
+    const timestamp = Date.now();
+    
   return {
-    firstName: `Lead${timestamp}`,
-    lastName: 'Tester',
-    company: `Mav3rik${timestamp}`,
-    email: `lead${timestamp}@getnada.com`,
+    firstName: generateUniqueValue('GovTech'),
+    lastName: generateUniqueValue('Lead'),
+    company: generateUniqueValue('Company'),
+    email: generateEmail('lead'),
+    phone: generatePhoneNumber(),
+    mobile: generatePhoneNumber(),
+    title: 'QA Automation Engineer',
+    website: 'https://www.govtech.com',
     leadSource: 'Web',
-    status: 'Unqualified',
   };
 }
