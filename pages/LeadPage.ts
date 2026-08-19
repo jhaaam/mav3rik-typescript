@@ -66,8 +66,7 @@ export class LeadPage extends BasePage {
 
   async createLead(data: LeadData): Promise<void> {
     await this.click(this.salutationDropdown);
-    await this.page.locator('span').filter({ hasText: 'Mr.' }).first().click();
-
+    await this.page.locator('[role="listbox"]').getByText('Mr.', { exact: true }).click();
     await this.fill(this.firstNameInput, data.firstName);
     await this.fill(this.lastNameInput, data.lastName);
     await this.fill(this.phoneInput, data.phone);
@@ -85,22 +84,22 @@ export class LeadPage extends BasePage {
 
   async selectLeadStatus(status: string): Promise<void> {
     await this.click(this.leadStatusDropdown);
-    await this.page.getByTitle(status).click();
-  }
+    await this.page.locator('[role="listbox"]').getByText(status, { exact: true }).click();
+}
 
   async selectLeadSource(source: string): Promise<void> {
     await this.click(this.leadSourceDropdown);
-    await this.page.locator('span').filter({ hasText: source }).first().click();
+    await this.page.locator('[role="listbox"]').getByText(source, { exact: true }).click();
   }
 
   async selectIndustry(industry: string): Promise<void> {
     await this.click(this.industryDropdown);
-    await this.page.getByText(industry, { exact: true }).click();
+    await this.page.locator('[role="listbox"]').getByText(industry, { exact: true }).click();
   }
 
   async selectRating(rating: string): Promise<void> {
     await this.click(this.ratingDropdown);
-    await this.page.locator('span').filter({ hasText: rating }).first().click();
+    await this.page.locator('[role="listbox"]').getByText(rating, { exact: true }).click();
   }
 
   async saveLead(): Promise<void> {
