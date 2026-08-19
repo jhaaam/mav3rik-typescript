@@ -186,4 +186,12 @@ export class LeadPage extends BasePage {
   async verifyLeadsListPage(): Promise<void> {
   await expect(this.page).toHaveURL(/lightning\/o\/Lead\/list/);
   };
+
+  async createLeadWithoutLastName(data: LeadData): Promise<void> {
+  await this.click(this.salutationDropdown);
+
+  await this.page.locator('[role="listbox"]').getByText('Mr.', { exact: true }).click();
+  await this.fill(this.firstNameInput, data.firstName);
+  await this.fill(this.companyInput, data.company);
+}
 }
