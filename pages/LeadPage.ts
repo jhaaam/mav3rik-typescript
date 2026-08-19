@@ -33,6 +33,9 @@ export class LeadPage extends BasePage {
   readonly industryDropdown: Locator;
   readonly ratingDropdown: Locator;
 
+  readonly rowActionButton: Locator;
+  readonly searchListInput: Locator;
+
   constructor(page: Page) {
     super(page);
 
@@ -52,6 +55,9 @@ export class LeadPage extends BasePage {
     this.leadSourceDropdown = page.getByRole('combobox', {name: 'Lead Source',});
     this.industryDropdown = page.getByRole('combobox', {name: 'Industry',});
     this.ratingDropdown = page.getByRole('combobox', {name: 'Rating',});
+
+    this.rowActionButton = page.getByRole('button', { name: 'Show Actions' }).first();
+    this.searchListInput = page.getByRole('searchbox', {name: /search this list/i,});
   }
 
   async openLeads(): Promise<void> {
@@ -104,5 +110,38 @@ export class LeadPage extends BasePage {
 
   async saveLead(): Promise<void> {
     await this.click(this.saveButton);
+  }
+
+  async openLeadActions(): Promise<void> {
+  await this.click(this.rowActionButton);
+  }
+
+  async clickEditLead(): Promise<void> {
+  await this.page.getByRole('menuitem', {name: 'Edit',exact: true,}).click();
+  }
+
+  async updateLeadStatus(status: string): Promise<void> {
+  await this.click(this.leadStatusDropdown);
+
+  await this.page.getByRole('option', { name: status }).click()
+  }
+
+  async saveEditedLead(): Promise<void> {
+  await this.page.getByRole('button', {name: /^Save$/,}).click();
+  }
+
+  async searchLead(leadName: string): Promise<void> {
+  await this.fill(this.searchListInput, leadName);
+  await this.searchListInput.press('Enter');
+
+  await expect(this.page.getByRole('link', { name: leadName }).first()).toBeVisible();
+  }
+  
+  async selectLeadRow(): Promise<void> {
+  await this.page.locator('.slds-checkbox_faux').first().click();
+  }
+
+  async verifyLeadStatus(status: string): Promise<void> {
+  await expect(this.page.getByText(status, { exact: true }).first()).toBeVisible();
   }
 }
