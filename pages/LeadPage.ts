@@ -1,0 +1,109 @@
+import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+export interface LeadData {
+  firstName: string;
+  lastName: string;
+  company: string;
+  phone: string;
+  mobile: string;
+  email: string;
+  title: string;
+  website: string;
+  leadSource: string;
+}
+
+export class LeadPage extends BasePage {
+  readonly leadsLink: Locator;
+  readonly newButton: Locator;
+  readonly saveButton: Locator;
+
+  readonly salutationDropdown: Locator;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly phoneInput: Locator;
+  readonly mobileInput: Locator;
+  readonly companyInput: Locator;
+  readonly emailInput: Locator;
+  readonly titleInput: Locator;
+  readonly websiteInput: Locator;
+
+  readonly leadStatusDropdown: Locator;
+  readonly leadSourceDropdown: Locator;
+  readonly industryDropdown: Locator;
+  readonly ratingDropdown: Locator;
+
+  constructor(page: Page) {
+    super(page);
+
+    this.leadsLink = page.getByRole('link', { name: 'Leads' });
+    this.newButton = page.getByRole('button', {name: 'New',});
+    this.saveButton = page.getByRole('button', {name: /^Save$/,});
+    this.salutationDropdown = page.getByRole('combobox', {name: 'Salutation',});
+    this.firstNameInput = page.getByRole('textbox', {name: 'First Name',});
+    this.lastNameInput = page.getByRole('textbox', {name: 'Last Name',});
+    this.phoneInput = page.getByRole('textbox', {name: 'Phone',});
+    this.mobileInput = page.getByRole('textbox', {name: 'Mobile',});
+    this.companyInput = page.getByRole('textbox', {name: 'Company',});
+    this.emailInput = page.getByRole('textbox', {name: 'Email',});
+    this.titleInput = page.getByRole('textbox', {name: 'Title',});
+    this.websiteInput = page.getByRole('textbox', {name: 'Website',});
+    this.leadStatusDropdown = page.getByRole('combobox', {name: 'Lead Status',});
+    this.leadSourceDropdown = page.getByRole('combobox', {name: 'Lead Source',});
+    this.industryDropdown = page.getByRole('combobox', {name: 'Industry',});
+    this.ratingDropdown = page.getByRole('combobox', {name: 'Rating',});
+  }
+
+  async openLeads(): Promise<void> {
+    await this.click(this.leadsLink);
+
+    await expect(this.page).toHaveURL(/Lead\/list/i);
+  }
+
+  async clickNewLead(): Promise<void> {
+    await this.click(this.newButton);
+  }
+
+  async createLead(data: LeadData): Promise<void> {
+    await this.click(this.salutationDropdown);
+    await this.page.locator('span').filter({ hasText: 'Mr.' }).first().click();
+
+    await this.fill(this.firstNameInput, data.firstName);
+    await this.fill(this.lastNameInput, data.lastName);
+    await this.fill(this.phoneInput, data.phone);
+    await this.fill(this.mobileInput, data.mobile);
+    await this.fill(this.companyInput, data.company);
+    await this.fill(this.titleInput, data.title);
+    await this.fill(this.emailInput, data.email);
+    await this.fill(this.websiteInput, data.website);
+
+    await this.selectLeadStatus('Open - Not Contacted');
+    await this.selectLeadSource(data.leadSource);
+    await this.selectIndustry('Communications');
+    await this.selectRating('Hot');
+  }
+
+  async selectLeadStatus(status: string): Promise<void> {
+    await this.click(this.leadStatusDropdown);
+    await this.page.getByTitle(status).click();
+  }
+
+  async selectLeadSource(source: string): Promise<void> {
+    await this.click(this.leadSourceDropdown);
+    await this.page.locator('span').filter({ hasText: source }).first().click();
+  }
+
+  async selectIndustry(industry: string): Promise<void> {
+    await this.click(this.industryDropdown);
+    await this.page.getByText(industry, { exact: true }).click();
+  }
+
+  async selectRating(rating: string): Promise<void> {
+    await this.click(this.ratingDropdown);
+    await this.page.locator('span').filter({ hasText: rating }).first().click();
+  }
+
+  async saveLead(): Promise<void> {
+    await this.click(this.saveButton);
+  }
+}
