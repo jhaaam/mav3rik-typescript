@@ -144,4 +144,46 @@ export class LeadPage extends BasePage {
   async verifyLeadStatus(status: string): Promise<void> {
   await expect(this.page.getByText(status, { exact: true }).first()).toBeVisible();
   }
+
+  async clickConverted(): Promise<void> {
+  await this.page.getByTitle('Converted', { exact: true }).click();
+  }
+  async selectConvertedStatus(): Promise<void> {
+  const buttons = this.page.locator('button').filter({ hasText: 'Select Converted Status' });
+
+  console.log('Matches:', await buttons.count());
+
+  await buttons.first().click();
+  }
+
+  async verifyConvertLeadModal(): Promise<void> {
+  await expect(this.page.getByRole('heading', {name: 'Convert Lead',})).toBeVisible();
+  // Salesforce needs time to process the selected status
+  await this.page.waitForTimeout(3000);
+
+  await expect(
+    this.page.getByRole('button', {
+      name: 'Convert',
+    })
+  ).toBeEnabled();
+  }
+
+  async markStatusAsCurrent(): Promise<void> {
+  await this.page.locator('button').filter({ hasText: 'Select Converted Status' }).click();
+  }
+
+  async confirmConvertLead (): Promise<void> {
+  await this.page.getByRole('button', { name: /^Convert$/ }).click();
+  }
+
+  async verifyLeadConverted(): Promise<void> {
+  await expect(this.page.getByRole('heading', {name: /Your lead has been converted/i,})).toBeVisible();
+  }
+  async goToLeads(): Promise<void> {
+  await this.page.getByRole('button', {name: 'Go to Leads',}).click();
+  }
+
+  async verifyLeadsListPage(): Promise<void> {
+  await expect(this.page).toHaveURL(/lightning\/o\/Lead\/list/);
+  };
 }

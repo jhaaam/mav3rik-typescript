@@ -1,43 +1,38 @@
 import { test, expect } from '@playwright/test';
-
 import { HomePage } from '../../pages/HomePage';
 import { LeadPage } from '../../pages/LeadPage';
-
 import { generateLeadData } from '../../test-data/leadData';
 
-test.describe('Lead Management', () => {
+test('Convert Lead Successfully', async ({ page }) => {
+  const homePage = new HomePage(page);
+  const leadPage = new LeadPage(page);
 
-  test('Update Lead Status Successfully', async ({ page }) => {
+  const lead = generateLeadData();
 
-    const homePage = new HomePage(page);
-    const leadPage = new LeadPage(page);
+  await page.goto('/lightning/page/home');
 
-    const lead = generateLeadData();
+  //Open Sales App
+  await homePage.openSalesApp();
+  // Open Leads
+  await leadPage.openLeads();
+  // Create Lead
+  await leadPage.clickNewLead();
+  await leadPage.createLead(lead);
+  await leadPage.saveLead();
 
-    await page.goto('/lightning/page/home');
+  // Verify Lead Details Page
+  await expect(page.getByRole('heading', {name: `${lead.firstName} ${lead.lastName}`,})).toBeVisible();
 
-    await homePage.expectHomeLoaded();
+  // convert lead
+  await leadPage.clickConverted();
+  await leadPage.selectConvertedStatus();
+  await leadPage.verifyConvertLeadModal();
+  await leadPage.confirmConvertLead();
 
-    await homePage.openSalesApp();
+  //validation
+  await leadPage.verifyLeadConverted();
 
-    await leadPage.openLeads();
-
-    await leadPage.clickNewLead();
-
-    await leadPage.createLead(lead);
-
-    await leadPage.saveLead();
-
-    await leadPage.clickEditLead();
-
-    await leadPage.updateLeadStatus('Qualified');
-
-    await leadPage.saveEditedLead();
-
-    await expect(
-      page.getByText('Qualified')
-    ).toBeVisible();
-
-  });
-
+  // Return to Leads list
+  await leadPage.goToLeads();
+  await leadPage.verifyLeadsListPage();
 });
