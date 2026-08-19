@@ -40,5 +40,8 @@ export class SignupPage {
   
   async submit() {
     await this.page.getByRole('button', { name: 'Sign me up' }).click();
+    console.log('Complete CAPTCHA manually if displayed.');
+
+  await this.page.pause();
   }
 }
