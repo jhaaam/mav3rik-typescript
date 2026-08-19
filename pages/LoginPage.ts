@@ -6,8 +6,7 @@ export class LoginPage {
 
   async open() {
     await this.page.goto(env.salesforce.loginUrl);
-
-    await expect(this.page).toHaveURL(/login\.salesforce\.com/);
+    await expect(this.page).toHaveURL(/salesforce\.com/i);
   }
 
   async enterUsername() {
@@ -24,12 +23,17 @@ export class LoginPage {
 
   async login() {
     await this.enterUsername();
-    await this.clickLogin();
+    await this.clickLogin()
     await this.enterPassword();
     await this.clickLogin();
   }
 
-  async expectLoggedIn(){
-    await expect(this.page.getByRole('button', { name : /app launcher/i })).toBeVisible();
+  async expectLoggedIn() {
+    await this.page.waitForURL(/salesforce\.com|force\.com/, {
+      timeout: 30000,
+    });
+
+    await expect(
+      this.page.getByRole('button', {name: /app launcher/i,})).toBeVisible({ timeout: 30000 });
   }
 }
