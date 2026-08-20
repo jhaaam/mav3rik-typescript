@@ -224,6 +224,14 @@ export class LeadPage extends BasePage {
   await this.page.getByRole('option', {name: 'test test test',exact: true,}).click();
   // Verify redirected back to Convert Lead modal
   await expect(this.page.getByRole('heading', {name: 'Convert Lead',})).toBeVisible();
-  
+  }
+
+  async getLeadIdFromUrl(): Promise<string> {
+  const currentUrl = this.page.url();
+  const match = currentUrl.match(/\/Lead\/([a-zA-Z0-9]{18})\/view/);
+
+  if (!match) {throw new Error('Lead ID not found in URL');
+  }
+  return match[1];
   }
 }
