@@ -193,5 +193,37 @@ export class LeadPage extends BasePage {
   await this.page.locator('[role="listbox"]').getByText('Mr.', { exact: true }).click();
   await this.fill(this.firstNameInput, data.firstName);
   await this.fill(this.companyInput, data.company);
-}
+  }
+
+  //Existing account
+  async selectExistingAccount(): Promise<void> {
+  // Existing Account radio button
+  await this.page.locator('.runtime_sales_leadConvertMatchPanelDesktop > .header > .slds-radio > .slds-radio__label > .slds-radio_faux').first().click();
+  const accountSearch = this.page.getByRole('combobox', { name: 'Account Search' });
+
+  // Search Account
+  await accountSearch.click();
+  await accountSearch.fill('test');
+  // Select first matching account from dropdown
+  await this.page.getByRole('option', {name: 'test',exact: true,}).click();
+  // Verify redirected back to Convert Lead modal
+  await expect(this.page.getByRole('heading', {name: 'Convert Lead',})).toBeVisible();
+  }
+
+  //Existing Contact
+  async selectExistingContact(): Promise<void> {
+  // Existing Contact radio button
+  await this.page.locator('.entityPanel.slds-box_border.collapse > .col4 > .matchPanel > .runtime_sales_leadConvertMatchPanelDesktop > .header > .slds-radio > .slds-radio__label > .slds-radio_faux').first().click();
+  const contactSearch = this.page.getByRole('combobox', {name: 'Contact Search',});
+
+  await contactSearch.click();
+  await contactSearch.fill('test');
+  await contactSearch.press('Enter');
+
+  // Select first matching account from dropdown
+  await this.page.getByRole('option', {name: 'test test test',exact: true,}).click();
+  // Verify redirected back to Convert Lead modal
+  await expect(this.page.getByRole('heading', {name: 'Convert Lead',})).toBeVisible();
+  
+  }
 }
