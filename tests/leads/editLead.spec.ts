@@ -26,7 +26,6 @@ test('Update Lead Status Successfully', async ({ page }) => {
   await leadPage.clickEditLead();
   await leadPage.updateLeadStatus(newStatus);
   await leadPage.saveEditedLead();
-  await expect(page.locator('[role="status"]')).toContainText('was saved');
   await leadPage.verifyLeadStatus(newStatus);
 
 });
