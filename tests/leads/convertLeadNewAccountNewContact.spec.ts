@@ -21,6 +21,12 @@ test('Convert Lead - Create New Account and New Contact', async ({ page }) => {
 
   // Verify Lead Details Page
   await expect(page.getByRole('heading', {name: `${lead.firstName} ${lead.lastName}`,})).toBeVisible();
+  // Validate Lead ID
+  const leadId = await leadPage.getLeadIdFromUrl();
+  expect(leadId).toMatch(/^00Q[a-zA-Z0-9]{15}$/);
+
+  // Verify Lead Details Page
+  await expect(page.getByRole('heading', {name: `${lead.firstName} ${lead.lastName}`,})).toBeVisible();
 
   // convert lead
   await leadPage.clickConverted();
