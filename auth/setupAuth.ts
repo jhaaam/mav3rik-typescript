@@ -34,27 +34,16 @@ async function setupAuth() {
   console.log('Current Title:', await page.title());
 
   // Verify we are authenticated before saving
-  await page.waitForURL(/lightning\.force\.com/, {
-    timeout: 120000,
-  });
+  await page.waitForURL(/lightning\.force\.com/, {timeout: 120000,});
 
   const cookies = await context.cookies();
 
-  console.log(
-    'Salesforce SID cookies:',
-    cookies
-      .filter(cookie => cookie.name === 'sid')
-      .map(cookie => ({
-        domain: cookie.domain,
-        name: cookie.name,
-      }))
+  console.log('Salesforce SID cookies:',cookies.filter(cookie => cookie.name === 'sid').map(cookie => ({domain: cookie.domain,name: cookie.name,}))
   );
 
   console.log('SAVING STORAGE STATE...');
 
-  await context.storageState({
-    path: 'playwright/.auth/storageState.json',
-  });
+  await context.storageState({path: 'playwright/.auth/storageState.json',});
 
   console.log('STORAGE STATE SAVED');
 
